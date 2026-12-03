@@ -14,7 +14,7 @@ app.use(helmet());
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', host: os.hostname() });
+  res.json({ status: 'ok', message: 'Notes API', host: os.hostname() });
 });
 
 app.use('/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 }), authRouter);
